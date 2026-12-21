@@ -7,7 +7,7 @@ from rest_framework.response import Response
 from .models import Commerce, FileAttente, Ticket
 from .permissions import IsCommercantOrReadOnly, IsOwnerOrReadOnly
 from .serializers import CommerceSerializer, FileAttenteSerializer, TicketSerializer
-
+from .realtime import broadcast_file
 
 class CommerceViewSet(viewsets.ModelViewSet):
     queryset = Commerce.objects.all()
@@ -35,6 +35,10 @@ class FileAttenteViewSet(viewsets.ModelViewSet):
         commerce = self.request.query_params.get("commerce")
         return qs.filter(commerce_id=commerce) if commerce else qs
 
+        def perform_update(self, serializer):
+            super().perform_update(serializer)
+        broadcast_file(serializer.instance)      # statut ou prise de ticket modifiés
+
     @action(detail=True, methods=["post"])
     def suivant(self, request, pk=None):
         """Termine le ticket en cours et appelle le suivant."""
@@ -44,10 +48,13 @@ class FileAttenteViewSet(viewsets.ModelViewSet):
             ticket = (file.tickets.select_for_update()
                       .filter(statut=Ticket.Statut.EN_ATTENTE)
                       .order_by("numero").first())
-            if ticket is None:
-                return Response({"detail": "Aucun ticket en attente."})
-            ticket.statut = Ticket.Statut.APPELE
-            ticket.save(update_fields=["statut"])
+            if ticket is not None:
+                ticket.statut = Ticket.Statut.APPELE
+                ticket.save(update_fields=["statut"])
+            transaction.on_commit(lambda: broadcast_file(file))
+
+        if ticket is None:
+            return Response({"detail": "Aucun ticket en attente."})
         return Response(TicketSerializer(ticket).data)
 
 
@@ -91,6 +98,7 @@ class TicketViewSet(mixins.CreateModelMixin, mixins.ListModelMixin,
 
             dernier = Ticket.objects.filter(file=file).aggregate(m=Max("numero"))["m"] or 0
             ticket = Ticket.objects.create(file=file, client=request.user, numero=dernier + 1)
+            transaction.on_commit(lambda: broadcast_file(file))
 
         return Response(self.get_serializer(ticket).data, status=status.HTTP_201_CREATED)
 
@@ -104,4 +112,5 @@ class TicketViewSet(mixins.CreateModelMixin, mixins.ListModelMixin,
                             status=status.HTTP_400_BAD_REQUEST)
         ticket.statut = Ticket.Statut.ANNULE
         ticket.save(update_fields=["statut"])
-        return Response(self.get_serializer(ticket).data)
+        broadcast_file(ticket.file)
+        return Response(self.get_serializer(ticket).data)  
