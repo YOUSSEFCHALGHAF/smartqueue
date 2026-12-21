@@ -1,0 +1,156 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Planning du PFE — File d'attente</title>
+<meta name="claude:search" content="Diagramme de Gantt du projet de fin d'études : application mobile de gestion de files d'attente avec notifications. Montre 8 semaines de sprints agiles (analyse, backend Django/PostgreSQL, API, WebSocket, frontend Flutter, notifications Firebase, tests, déploiement) sous forme de barres horizontales colorées par semaine, avec jalons et légende. Ressemble à un planning de projet ou un diagramme de Gantt classique.">
+<style>
+:root{
+  /* Layout: vertical stack of swimlanes, each a CSS-grid gantt row over an 8-column week grid */
+  --bg:#faf8f4; --surface:#ffffff; --border:#e4ddd0; --fg:#262220; --muted:#786f63;
+  --accent:#b5572c; --accent-soft:#f0ddd0;
+  --lane1:#b5572c; --lane2:#2c6e5a; --lane3:#2c527a; --lane4:#8a5a2c; --lane5:#6b4a8a; --lane6:#2c7a74; --lane7:#a3392c; --lane8:#4a6b2c;
+  --font-display:'Space Grotesk',sans-serif; --font-body:'Inter',sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1815; --surface:#242019; --border:#3a3328; --fg:#f0ebe3; --muted:#a89d8c;
+    --accent:#e08a5c; --accent-soft:#3a2a1f;
+    --lane1:#e08a5c; --lane2:#5ba88f; --lane3:#6ba0c7; --lane4:#c99a5c; --lane5:#a98bc7; --lane6:#5bb0a8; --lane7:#d4705f; --lane8:#8fb05c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1815; --surface:#242019; --border:#3a3328; --fg:#f0ebe3; --muted:#a89d8c;
+  --accent:#e08a5c; --accent-soft:#3a2a1f;
+  --lane1:#e08a5c; --lane2:#5ba88f; --lane3:#6ba0c7; --lane4:#c99a5c; --lane5:#a98bc7; --lane6:#5bb0a8; --lane7:#d4705f; --lane8:#8fb05c;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);margin:0;padding-block:2.5rem 3rem}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:980px;margin:0 auto}
+h1{font-family:var(--font-display);font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 .25rem;text-wrap:balance;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 2rem;font-size:.95rem;max-width:62ch}
+.meta-row{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-bottom:2rem;font-size:.85rem;color:var(--muted)}
+.meta-row b{color:var(--fg);font-weight:600}
+.chart{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.25rem 1.5rem;overflow-x:auto}
+.weekhead{display:grid;grid-template-columns:200px repeat(8,minmax(56px,1fr));gap:4px;min-width:680px;margin-bottom:.4rem}
+.weekhead div{font-family:var(--font-display);font-size:.78rem;color:var(--muted);text-align:center;padding-bottom:.4rem;border-bottom:2px solid var(--border)}
+.weekhead div:first-child{text-align:left;border-bottom:2px solid transparent}
+.row{display:grid;grid-template-columns:200px repeat(8,minmax(56px,1fr));gap:4px;align-items:center;min-width:680px;padding:.3rem 0}
+.row + .row{border-top:1px dashed var(--border)}
+.label{font-size:.82rem;font-weight:600;padding-right:.5rem;line-height:1.25}
+.cell{height:28px;position:relative}
+.bar{position:absolute;top:3px;bottom:3px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;padding:0 6px}
+.legend{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin-top:1.5rem;font-size:.78rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.milestones{margin-top:2rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem}
+.milestones h2{font-family:var(--font-display);font-size:1.05rem;margin:0 0 .8rem}
+.milestones ul{margin:0;padding-left:1.1rem;display:grid;gap:.5rem;font-size:.88rem}
+.milestones li b{color:var(--accent)}
+.note{margin-top:1.5rem;font-size:.82rem;color:var(--muted);border-top:1px solid var(--border);padding-top:1rem}
+@media (max-width:560px){
+  .weekhead,.row{grid-template-columns:140px repeat(8,minmax(40px,1fr))}
+  .bar span{display:none}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+
+<div class="wrap">
+  <h1>Planning du projet — Application mobile de gestion de files d'attente</h1>
+  <p class="sub">Diagramme de Gantt sur 8 semaines, basé sur le chronogramme du cahier des charges, détaillé selon la stack retenue (Django REST + PostgreSQL + WebSocket, Flutter, Firebase Cloud Messaging).</p>
+  <div class="meta-row">
+    <div><b>Début :</b> lundi 28 déc. 2026</div>
+    <div><b>Fin :</b> vendredi 20 fév. 2027</div>
+    <div><b>Durée :</b> 8 semaines</div>
+    <div><b>Méthodologie :</b> Agile / sprints hebdomadaires</div>
+  </div>
+
+  <div class="chart">
+    <div class="weekhead">
+      <div></div>
+      <div>S1</div><div>S2</div><div>S3</div><div>S4</div><div>S5</div><div>S6</div><div>S7</div><div>S8</div>
+    </div>
+
+    <div class="row">
+      <div class="label">Analyse des besoins &amp; conception (UML, Figma, modèle de données)</div>
+      <div class="cell"><div class="bar" style="left:0;right:0;background:var(--lane1)"><span>Semaine 1</span></div></div>
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    </div>
+
+    <div class="row">
+      <div class="label">Projet Django + PostgreSQL : modèles, migrations, auth JWT</div>
+      <div class="cell"></div>
+      <div class="cell"><div class="bar" style="left:0;right:0;background:var(--lane2)"><span>Semaine 2</span></div></div>
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    </div>
+
+    <div class="row">
+      <div class="label">API REST (files, tickets) + tests Thunder Client</div>
+      <div class="cell"></div><div class="cell"></div>
+      <div class="cell"><div class="bar" style="left:0;right:0;background:var(--lane3)"><span>Semaine 3</span></div></div>
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    </div>
+
+    <div class="row">
+      <div class="label">WebSocket temps réel (Django Channels) + socle Flutter &amp; écrans auth</div>
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+      <div class="cell"><div class="bar" style="left:0;right:0;background:var(--lane4)"><span>Semaine 4</span></div></div>
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    </div>
+
+    <div class="row">
+      <div class="label">Écrans client Flutter (sélection, ticket, suivi file) + intégration API</div>
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+      <div class="cell"><div class="bar" style="left:0;right:0;background:var(--lane5)"><span>Semaine 5</span></div></div>
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    </div>
+
+    <div class="row">
+      <div class="label">Interface commerçant/admin + notifications Firebase (FCM)</div>
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+      <div class="cell"><div class="bar" style="left:0;right:0;background:var(--lane6)"><span>Semaine 6</span></div></div>
+      <div class="cell"></div><div class="cell"></div>
+    </div>
+
+    <div class="row">
+      <div class="label">Tests unitaires &amp; fonctionnels, corrections</div>
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+      <div class="cell"><div class="bar" style="left:0;right:0;background:var(--lane7)"><span>Semaine 7</span></div></div>
+      <div class="cell"></div>
+    </div>
+
+    <div class="row">
+      <div class="label">Déploiement, documentation, validation pilote</div>
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+      <div class="cell"><div class="bar" style="left:0;right:0;background:var(--lane8)"><span>Semaine 8</span></div></div>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:var(--lane1)"></i>Analyse &amp; conception</span>
+      <span><i style="background:var(--lane2)"></i>Setup Django/PostgreSQL</span>
+      <span><i style="background:var(--lane3)"></i>API REST</span>
+      <span><i style="background:var(--lane4)"></i>WebSocket + socle Flutter</span>
+      <span><i style="background:var(--lane5)"></i>Écrans client</span>
+      <span><i style="background:var(--lane6)"></i>Admin + Firebase</span>
+      <span><i style="background:var(--lane7)"></i>Tests</span>
+      <span><i style="background:var(--lane8)"></i>Déploiement</span>
+    </div>
+  </div>
+
+  <div class="milestones">
+    <h2>Jalons</h2>
+    <ul>
+      <li><b>Fin S1 —</b> Spécifications validées, diagrammes UML et maquettes Figma livrés</li>
+      <li><b>Fin S3 —</b> API backend fonctionnelle et testée (Thunder Client)</li>
+      <li><b>Fin S5 —</b> Application Flutter côté client connectée au backend</li>
+      <li><b>Fin S6 —</b> Notifications push opérationnelles, interface commerçant livrée</li>
+      <li><b>Fin S7 —</b> Suite de tests passée, bugs critiques corrigés</li>
+      <li><b>Fin S8 —</b> Application déployée et validée par des utilisateurs pilotes</li>
+    </ul>
+  </div>
+
+  <p class="note">Dates de départ à titre indicatif (dites-moi la date réelle de début de stage et je recale le planning). En pratique, les semaines 2 à 6 se chevauchent un peu (API et Flutter avancent souvent en parallèle) ; ce Gantt garde une lecture simple, sprint par sprint.</p>
+</div>
+
+</body></html>
