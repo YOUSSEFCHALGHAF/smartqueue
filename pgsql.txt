@@ -1,1 +1,0 @@
-psql -U filezen_user -d filezen_db -h localhost -p 5432 -c "\dt"
