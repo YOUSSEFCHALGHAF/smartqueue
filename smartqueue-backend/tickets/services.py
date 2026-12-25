@@ -7,7 +7,7 @@ from django.utils import timezone
 from rest_framework.exceptions import ValidationError
 
 from .models import FileAttente, Notification, Ticket
-
+from .notifications import notifier, seuil_initial
 S = Ticket.Statut
 
 
@@ -47,6 +47,15 @@ def creer_ticket(file_id, client):
 
     dernier = file.tickets.aggregate(m=Max("numero"))["m"] or 0
     ticket = Ticket.objects.create(file=file, client=client, numero=dernier + 1)
+    attente = ticket.attente_estimee()
+    ticket.dernier_rappel = seuil_initial(attente)
+    ticket.save(update_fields=["dernier_rappel"])
+    notifier(
+        client,
+        "Ticket pris",
+        f"Ticket {ticket.code} chez {file.commerce.nom} : environ {attente} min d'attente.",
+        {"type": "ticket_pris", "ticket_id": ticket.id},
+    )
     transaction.on_commit(lambda: diffuser_etat(file))
     return ticket
 
@@ -63,13 +72,20 @@ def ticket_suivant(file):
         appele.statut = S.EN_COURS
         appele.date_appel = maintenant
         appele.save(update_fields=["statut", "date_appel"])
+        notifier(
+            appele.client,
+            "C'est votre tour !",
+            f"Ticket {appele.code} : presentez-vous chez {file.commerce.nom}.",
+            {"type": "votre_tour", "ticket_id": appele.id},
+        )
 
         prochain = file.tickets.filter(statut=S.EN_ATTENTE).order_by("numero").first()
         if prochain:
-            Notification.objects.create(
-                utilisateur=prochain.client,
-                titre="Votre tour approche !",
-                message=f"Ticket {prochain.code} : vous êtes le prochain dans la file {file.nom}.",
+            notifier(
+                prochain.client,
+                "Votre tour approche !",
+                f"Ticket {prochain.code} : vous etes le prochain dans la file {file.nom}.",
+                {"type": "tour_proche", "ticket_id": prochain.id},
             )
     transaction.on_commit(lambda: diffuser_etat(file))
     return appele

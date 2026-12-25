@@ -66,6 +66,7 @@ class Ticket(models.Model):
     date_creation = models.DateTimeField(auto_now_add=True)
     date_appel = models.DateTimeField(null=True, blank=True)
     date_fin = models.DateTimeField(null=True, blank=True)
+    dernier_rappel = models.PositiveSmallIntegerField(null=True, blank=True)
 
     class Meta:
         ordering = ["numero"]

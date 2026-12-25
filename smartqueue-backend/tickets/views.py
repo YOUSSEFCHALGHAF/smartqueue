@@ -19,7 +19,12 @@ from .serializers import (
     CommerceAdminSerializer, CommerceSerializer, FileAttenteSerializer,
     NotificationSerializer, TicketSerializer,
 )
+from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
+from .models import DeviceToken, Notification
 S = Ticket.Statut
 
 
@@ -186,3 +191,40 @@ class StatsAdminView(APIView):
             "attente_moyenne_min": round(attente.total_seconds() / 60, 1) if attente else 0,
             "tickets_par_jour": list(par_jour),
         })
+class AppareilView(APIView):
+    """POST : enregistre le jeton FCM de l'appareil."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        token = (request.data.get("token") or "").strip()
+        if not token:
+            return Response({"detail": "Le jeton est obligatoire."}, status=status.HTTP_400_BAD_REQUEST)
+        plateforme = request.data.get("plateforme") or "android"
+        DeviceToken.objects.update_or_create(
+            token=token,
+            defaults={"utilisateur": request.user, "plateforme": plateforme},
+        )
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+
+class AppareilRetraitView(APIView):
+    """POST : retire le jeton de l'appareil (appelé à la déconnexion)."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        token = (request.data.get("token") or "").strip()
+        DeviceToken.objects.filter(utilisateur=request.user, token=token).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class NotificationsLuesView(APIView):
+    """POST : marque toutes les notifications de l'utilisateur comme lues."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        Notification.objects.filter(utilisateur=request.user, lue=False).update(lue=True)
+        return Response(status=status.HTTP_204_NO_CONTENT)

@@ -7,7 +7,7 @@ import '../providers/auth_provider.dart';
 import '../services/commerce_service.dart';
 import '../widgets/carte.dart';
 import 'commerce_detail_screen.dart';
-
+import '../services/push_service.dart';
 class CommerceListScreen extends StatefulWidget {
   const CommerceListScreen({super.key, required this.onTicketPris});
 
@@ -78,7 +78,10 @@ class _CommerceListScreenState extends State<CommerceListScreen> {
               IconButton(
                 tooltip: 'Se déconnecter',
                 icon: const Icon(Icons.logout),
-                onPressed: () => context.read<AuthProvider>().deconnecter(),
+                onPressed: () async {
+                  await PushService.retirerJeton();
+                  if (context.mounted) context.read<AuthProvider>().deconnecter();
+                  },
               ),
             ],
           ),

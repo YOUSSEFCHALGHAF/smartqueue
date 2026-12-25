@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "526910368172",
+    "project_id": "smartqueue-5800d",
+    "storage_bucket": "smartqueue-5800d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:526910368172:android:c6fc30df7ca22ad1e0f209",
+        "android_client_info": {
+          "package_name": "com.smartqueue.smartqueue_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBk3HUFps4b8wEFzda-zaKYPuTxTPMM8yQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

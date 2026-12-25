@@ -22,4 +22,7 @@ urlpatterns = [
     path("commercant/tickets/<int:pk>/annuler/", views.AnnulerTicketCommercantView.as_view()),
     path("admin/stats/", views.StatsAdminView.as_view()),
     path("", include(router.urls)),
+    path("appareils/", views.AppareilView.as_view()),
+    path("appareils/retirer/", views.AppareilRetraitView.as_view()),
+    path("notifications/lues/", views.NotificationsLuesView.as_view()),
 ]

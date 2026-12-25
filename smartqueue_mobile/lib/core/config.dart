@@ -5,7 +5,7 @@ class AppConfig {
   static String? hoteManuel;
 
   static String get hote =>
-      hoteManuel ?? (Platform.isAndroid ? '192.168.1.120' : '127.0.0.1');
+      hoteManuel ?? (Platform.isAndroid ? '192.168.1.124' : '127.0.0.1');
 
   static String get apiUrl => 'http://$hote:8000/api';
 

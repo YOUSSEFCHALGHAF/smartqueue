@@ -21,7 +21,8 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.getenv("SECRET_KEY")
 DEBUG = os.getenv("DEBUG", "False") == "True"
 ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
-
+if DEBUG:
+    ALLOWED_HOSTS = ["*"]  # développement seulement : accepte toutes les adresses
 INSTALLED_APPS = [
     "daphne",  # doit rester en premier : runserver devient ASGI (WebSocket)
     "django.contrib.admin",
@@ -147,3 +148,7 @@ ASGI_APPLICATION = "config.asgi.application"
 CHANNEL_LAYERS = {
     "default": {"BACKEND": "channels.layers.InMemoryChannelLayer"},
 }
+# --- Firebase Cloud Messaging ---
+# Chemin du fichier de clé de compte de service, relatif au dossier du projet.
+# S'il est absent, les notifications sont seulement enregistrées en base (pratique en test).
+FIREBASE_CREDENTIALS = BASE_DIR / os.getenv("FIREBASE_CREDENTIALS", "firebase-service-account.json")
