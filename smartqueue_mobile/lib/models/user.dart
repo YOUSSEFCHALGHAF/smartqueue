@@ -14,4 +14,6 @@ class AppUser {
       );
 
   bool get estClient => role == 'client';
+  bool get estCommercant => role == 'commercant';
+  bool get estAdmin => role == 'admin';
 }

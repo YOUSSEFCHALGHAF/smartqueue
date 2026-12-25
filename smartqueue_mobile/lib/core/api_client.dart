@@ -40,6 +40,11 @@ class ApiClient {
 
   static Future<dynamic> post(String path, {Object? body, bool auth = true}) =>
       _send('POST', path, body: body, auth: auth);
+    
+  static Future<dynamic> patch(String path, {Object? body}) =>
+      _send('PATCH', path, body: body, auth: true);
+
+  static Future<dynamic> delete(String path) => _send('DELETE', path, auth: true);
 
   static Future<dynamic> _send(
     String method,
@@ -55,9 +60,12 @@ class ApiClient {
 
     http.Response res;
     try {
-      final requete = method == 'POST'
-          ? http.post(uri, headers: headers, body: corps)
-          : http.get(uri, headers: headers);
+      final requete = switch (method) {
+        'POST' => http.post(uri, headers: headers, body: corps),
+        'PATCH' => http.patch(uri, headers: headers, body: corps),
+        'DELETE' => http.delete(uri, headers: headers),
+        _ => http.get(uri, headers: headers),
+      };
       res = await requete.timeout(const Duration(seconds: 15));
     } on SocketException {
       throw ApiException(0, 'Impossible de joindre le serveur. Vérifiez la connexion.');
