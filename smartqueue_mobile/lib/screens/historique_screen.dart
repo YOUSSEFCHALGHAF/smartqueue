@@ -25,7 +25,7 @@ class _HistoriqueScreenState extends State<HistoriqueScreen> {
   }
 
   Future<void> _rafraichir() async {
-    setState(() => _futur = TicketService.mesTickets());
+    setState(() { _futur = TicketService.mesTickets(); });
     try {
       await _futur;
     } catch (_) {}

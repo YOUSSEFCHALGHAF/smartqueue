@@ -19,7 +19,7 @@ class _CommercantShellState extends State<CommercantShell> {
   late Future<MonCommerce?> _futur = CommercantService.monCommerce();
   int _index = 0;
 
-  void _recharger() => setState(() => _futur = CommercantService.monCommerce());
+  void _recharger() => setState(() { _futur = CommercantService.monCommerce(); });
 
   @override
   Widget build(BuildContext context) {

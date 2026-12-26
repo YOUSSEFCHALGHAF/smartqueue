@@ -25,7 +25,7 @@ class _AdminCommercesScreenState extends State<AdminCommercesScreen> {
   String? _statut = 'en_attente';
   late Future<List<CommerceAdmin>> _futur = AdminService.commerces(statut: _statut);
 
-  void _charger() => setState(() => _futur = AdminService.commerces(statut: _statut));
+  void _charger() => setState(() { _futur = AdminService.commerces(statut: _statut); });
 
   Future<void> _changer(CommerceAdmin c, String statut) async {
     try {

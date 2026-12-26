@@ -17,7 +17,7 @@ class ConfigFilesScreen extends StatefulWidget {
 class _ConfigFilesScreenState extends State<ConfigFilesScreen> {
   late Future<List<FileConfig>> _futur = CommercantService.files();
 
-  void _charger() => setState(() => _futur = CommercantService.files());
+  void _charger() => setState(() { _futur = CommercantService.files(); });
 
   Future<void> _basculer(FileConfig f, {bool? distance, bool? active}) async {
     try {

@@ -26,7 +26,7 @@ class _AdminUtilisateursScreenState extends State<AdminUtilisateursScreen> {
   String? _role;
   late Future<List<UtilisateurAdmin>> _futur = AdminService.utilisateurs();
 
-  void _charger() => setState(() => _futur = AdminService.utilisateurs(role: _role));
+  void _charger() => setState(() { _futur = AdminService.utilisateurs(role: _role); });
 
   Future<void> _activer(UtilisateurAdmin u, bool actif) async {
     try {

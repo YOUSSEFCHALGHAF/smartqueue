@@ -17,7 +17,7 @@ class AdminStatsScreen extends StatefulWidget {
 class _AdminStatsScreenState extends State<AdminStatsScreen> {
   late Future<StatsAdmin> _futur = AdminService.stats();
 
-  void _charger() => setState(() => _futur = AdminService.stats());
+  void _charger() => setState(() { _futur = AdminService.stats(); });
 
   Future<void> _rafraichir() async {
     _charger();
