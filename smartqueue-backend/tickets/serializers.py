@@ -29,7 +29,7 @@ class CommerceSerializer(serializers.ModelSerializer):
         model = Commerce
         fields = [
             "id", "nom", "categorie", "adresse", "description", "siret",
-            "latitude", "longitude", "statut", "files",
+            "latitude", "longitude", "rayon_metres", "statut", "files",
         ]
         read_only_fields = ["statut"]
         extra_kwargs = {"siret": {"write_only": True}}

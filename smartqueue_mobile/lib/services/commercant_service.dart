@@ -3,6 +3,10 @@ import '../core/ui.dart';
 import '../models/gestion.dart';
 
 class CommercantService {
+  /// Django accepte 6 décimales au maximum (environ 10 cm de précision).
+  static double? _arrondir(double? v) =>
+      v == null ? null : double.parse(v.toStringAsFixed(6));
+
   /// Renvoie null tant que le commerçant n'a pas créé son commerce (404).
   static Future<MonCommerce?> monCommerce() async {
     try {
@@ -20,6 +24,9 @@ class CommercantService {
     required String adresse,
     required String siret,
     String description = '',
+    double? latitude,
+    double? longitude,
+    int rayonMetres = 500,
   }) async {
     final data = await ApiClient.post('/commercant/commerce/', body: {
       'nom': nom,
@@ -27,6 +34,9 @@ class CommercantService {
       'adresse': adresse,
       'siret': siret,
       'description': description,
+      'latitude': _arrondir(latitude),
+      'longitude': _arrondir(longitude),
+      'rayon_metres': rayonMetres,
     });
     return MonCommerce.fromJson(data as Map<String, dynamic>);
   }

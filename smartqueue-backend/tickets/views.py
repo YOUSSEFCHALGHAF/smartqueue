@@ -4,7 +4,7 @@ from django.db.models import Avg, Count, F
 from django.db.models.functions import TruncDate
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from rest_framework import generics, viewsets
+from rest_framework import generics, request, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
@@ -25,6 +25,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import DeviceToken, Notification
+from .geo import verifier_distance
 S = Ticket.Statut
 
 
@@ -52,6 +53,11 @@ class CreerTicketView(APIView):
     permission_classes = [EstClient]
 
     def post(self, request, file_id):
+        file = get_object_or_404(
+            FileAttente.objects.select_related("commerce"), pk=file_id
+        )
+        # ... la file est déjà chargée dans la variable `file` ...
+        verifier_distance(file.commerce, request.data)
         ticket = services.creer_ticket(file_id, request.user)
         return Response(TicketSerializer(ticket).data, status=201)
 

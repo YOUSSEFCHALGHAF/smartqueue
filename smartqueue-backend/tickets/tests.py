@@ -1,11 +1,13 @@
 from rest_framework.exceptions import ValidationError
 from rest_framework.test import APITestCase
-
 from accounts.models import User
-
 from . import services
 from .models import Commerce, FileAttente, Ticket
+from types import SimpleNamespace
+from django.test import SimpleTestCase
+from rest_framework.exceptions import PermissionDenied, ValidationError
 
+from .geo import distance_metres, verifier_distance
 
 class ServicesTicketTests(APITestCase):
     def setUp(self):
@@ -50,3 +52,28 @@ class ServicesTicketTests(APITestCase):
         self.file.save()
         with self.assertRaises(ValidationError):
             services.creer_ticket(self.file.id, self.c1)
+
+def commerce(lat=36.8065, lon=10.1815, rayon=500):
+    return SimpleNamespace(latitude=lat, longitude=lon, rayon_metres=rayon)
+class DistanceTests(SimpleTestCase):
+    def test_un_centieme_de_degre_de_latitude(self):
+        d = distance_metres(36.0, 10.0, 36.01, 10.0)
+        self.assertAlmostEqual(d, 1112, delta=2)
+
+    def test_dans_le_rayon(self):
+        verifier_distance(commerce(), {"latitude": 36.8070, "longitude": 10.1820})
+
+    def test_hors_du_rayon(self):
+        with self.assertRaises(PermissionDenied):
+            verifier_distance(commerce(), {"latitude": 36.8190, "longitude": 10.1815})
+
+    def test_position_absente(self):
+        with self.assertRaises(ValidationError):
+            verifier_distance(commerce(), {})
+
+    def test_position_invalide(self):
+        with self.assertRaises(ValidationError):
+            verifier_distance(commerce(), {"latitude": 120, "longitude": 10})
+
+    def test_commerce_sans_position_non_controle(self):
+        verifier_distance(commerce(lat=None, lon=None), {})

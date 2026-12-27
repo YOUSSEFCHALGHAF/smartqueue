@@ -1,7 +1,7 @@
 {
   "client": "Thunder Client",
   "collectionName": "Smart Queue API",
-  "dateExported": "2026-12-26T22:15:00.000Z",
+  "dateExported": "2026-12-27T15:35:00.000Z",
   "version": "1.1",
   "folders": [
     {
@@ -59,6 +59,13 @@
       "containerId": "",
       "created": "2026-12-26T22:15:00.000Z",
       "sortNum": 80000
+    },
+    {
+      "_id": "fcf97ac2-81b5-45ad-8529-74ed94560e64",
+      "name": "9 - Vérification de distance (étape 8)",
+      "containerId": "",
+      "created": "2026-12-27T15:35:00.000Z",
+      "sortNum": 90000
     }
   ],
   "requests": [
@@ -1638,6 +1645,402 @@
           "value": "Jeton Firebase invalide."
         }
       ]
+    },
+    {
+      "_id": "1e44961a-0b2c-4c14-a883-a4e2d148acfe",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "fcf97ac2-81b5-45ad-8529-74ed94560e64",
+      "name": "41 Retrouver le commerce et sa file",
+      "url": "{{baseUrl}}/commercant/commerce/",
+      "method": "GET",
+      "sortNum": 420000,
+      "created": "2026-12-27T15:35:00.000Z",
+      "modified": "2026-12-27T15:35:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id",
+          "action": "setto",
+          "value": "{{commerceId2}}"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.files[0].id",
+          "action": "setto",
+          "value": "{{fileId2}}"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCommercant2}}"
+      }
+    },
+    {
+      "_id": "79a05496-7f8c-46fd-9d91-1520ad245aff",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "fcf97ac2-81b5-45ad-8529-74ed94560e64",
+      "name": "42 Enregistrer la position du commerce (admin)",
+      "url": "{{baseUrl}}/admin/commerces/{{commerceId2}}/",
+      "method": "PATCH",
+      "sortNum": 430000,
+      "created": "2026-12-27T15:35:00.000Z",
+      "modified": "2026-12-27T15:35:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.rayon_metres",
+          "action": "equal",
+          "value": "500"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"latitude\": 36.8065,\n  \"longitude\": 10.1815,\n  \"rayon_metres\": 500\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "26d44f97-741e-44ac-9806-b41c6b527538",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "fcf97ac2-81b5-45ad-8529-74ed94560e64",
+      "name": "43 Client trop loin (refus attendu 403)",
+      "url": "{{baseUrl}}/files/{{fileId2}}/tickets/",
+      "method": "POST",
+      "sortNum": 440000,
+      "created": "2026-12-27T15:35:00.000Z",
+      "modified": "2026-12-27T15:35:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.detail",
+          "action": "contains",
+          "value": "trop loin"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"latitude\": 36.819,\n  \"longitude\": 10.1815\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "180145d3-db01-4173-9071-4dd7c79d23f2",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "fcf97ac2-81b5-45ad-8529-74ed94560e64",
+      "name": "44 Sans position (refus attendu 400)",
+      "url": "{{baseUrl}}/files/{{fileId2}}/tickets/",
+      "method": "POST",
+      "sortNum": 450000,
+      "created": "2026-12-27T15:35:00.000Z",
+      "modified": "2026-12-27T15:35:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json[0]",
+          "action": "equal",
+          "value": "Position requise : activez la localisation."
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{}",
+        "form": []
+      }
+    },
+    {
+      "_id": "2ac15683-92ec-43db-8266-96827241d441",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "fcf97ac2-81b5-45ad-8529-74ed94560e64",
+      "name": "45 Position en texte (refus attendu 400)",
+      "url": "{{baseUrl}}/files/{{fileId2}}/tickets/",
+      "method": "POST",
+      "sortNum": 460000,
+      "created": "2026-12-27T15:35:00.000Z",
+      "modified": "2026-12-27T15:35:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json[0]",
+          "action": "equal",
+          "value": "Position requise : activez la localisation."
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"latitude\": \"abc\",\n  \"longitude\": 10\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "3068b157-4482-4421-ab08-2a2c0e91e711",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "fcf97ac2-81b5-45ad-8529-74ed94560e64",
+      "name": "46 Position impossible (refus attendu 400)",
+      "url": "{{baseUrl}}/files/{{fileId2}}/tickets/",
+      "method": "POST",
+      "sortNum": 470000,
+      "created": "2026-12-27T15:35:00.000Z",
+      "modified": "2026-12-27T15:35:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json[0]",
+          "action": "equal",
+          "value": "Position invalide."
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"latitude\": 120,\n  \"longitude\": 10\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "cb976bef-943d-4a3f-aa28-6cd1482e5af0",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "fcf97ac2-81b5-45ad-8529-74ed94560e64",
+      "name": "47 Client proche : ticket créé",
+      "url": "{{baseUrl}}/files/{{fileId2}}/tickets/",
+      "method": "POST",
+      "sortNum": 480000,
+      "created": "2026-12-27T15:35:00.000Z",
+      "modified": "2026-12-27T15:35:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id",
+          "action": "setto",
+          "value": "{{ticketId}}"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"latitude\": 36.807,\n  \"longitude\": 10.182\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "0c0beb1f-b7e8-4230-86af-5504beafd88d",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "fcf97ac2-81b5-45ad-8529-74ed94560e64",
+      "name": "48 Retirer la position du commerce (admin)",
+      "url": "{{baseUrl}}/admin/commerces/{{commerceId2}}/",
+      "method": "PATCH",
+      "sortNum": 490000,
+      "created": "2026-12-27T15:35:00.000Z",
+      "modified": "2026-12-27T15:35:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"latitude\": null,\n  \"longitude\": null\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "962549b3-4267-4352-993f-2550837387f1",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "fcf97ac2-81b5-45ad-8529-74ed94560e64",
+      "name": "49 Commerce sans position : ticket créé",
+      "url": "{{baseUrl}}/files/{{fileId2}}/tickets/",
+      "method": "POST",
+      "sortNum": 500000,
+      "created": "2026-12-27T15:35:00.000Z",
+      "modified": "2026-12-27T15:35:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id",
+          "action": "setto",
+          "value": "{{ticketId}}"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{}",
+        "form": []
+      }
     }
   ]
 }

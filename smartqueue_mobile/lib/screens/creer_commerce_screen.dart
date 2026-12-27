@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/ui.dart';
 import '../services/commercant_service.dart';
 import '../widgets/entete.dart';
+import '../widgets/selecteur_position.dart';
 
 class CreerCommerceScreen extends StatefulWidget {
   const CreerCommerceScreen({super.key, required this.onCree});
@@ -22,6 +23,9 @@ class _CreerCommerceScreenState extends State<CreerCommerceScreen> {
   final _siret = TextEditingController();
   final _description = TextEditingController();
   String _categorie = _categories.first;
+  double? _latitude;
+  double? _longitude;
+  int _rayon = 500;
   bool _envoi = false;
 
   @override
@@ -46,6 +50,9 @@ class _CreerCommerceScreenState extends State<CreerCommerceScreen> {
         adresse: _adresse.text.trim(),
         siret: _siret.text.trim(),
         description: _description.text.trim(),
+        latitude: _latitude,
+        longitude: _longitude,
+        rayonMetres: _rayon,
       );
       widget.onCree();
     } catch (e) {
@@ -106,6 +113,17 @@ class _CreerCommerceScreenState extends State<CreerCommerceScreen> {
                   controller: _description,
                   maxLines: 3,
                   decoration: const InputDecoration(labelText: 'Description (facultatif)'),
+                ),
+                const SizedBox(height: 16),
+                SelecteurPosition(
+                  latitude: _latitude,
+                  longitude: _longitude,
+                  rayon: _rayon,
+                  onChanged: (lat, lng, r) {
+                    _latitude = lat;
+                    _longitude = lng;
+                    _rayon = r;
+                  },
                 ),
                 const SizedBox(height: 24),
                 FilledButton(
