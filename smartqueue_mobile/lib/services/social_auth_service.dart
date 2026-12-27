@@ -55,7 +55,7 @@ class SocialAuthService {
         auth: false,
       );
       await TokenStorage.save(data['access'] as String, data['refresh'] as String);
-      return AuthService.me();
+      return await AuthService.me();
     } on FirebaseAuthException catch (e) {
       if (e.code == 'account-exists-with-different-credential') {
         throw ApiException(409, 'Un compte existe déjà avec cette adresse via un autre mode de connexion.');
