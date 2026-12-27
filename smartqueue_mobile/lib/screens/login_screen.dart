@@ -5,7 +5,7 @@ import '../core/api_client.dart';
 import '../core/theme.dart';
 import '../providers/auth_provider.dart';
 import 'register_screen.dart';
-
+import '../widgets/boutons_sociaux.dart';
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -107,6 +107,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         : const Text('Se connecter'),
                   ),
                   const SizedBox(height: 16),
+                  const SizedBox(height: 24),
+                  const BoutonsSociaux(),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

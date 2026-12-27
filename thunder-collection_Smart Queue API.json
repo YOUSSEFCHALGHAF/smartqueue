@@ -1,0 +1,1643 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Smart Queue API",
+  "dateExported": "2026-12-26T22:15:00.000Z",
+  "version": "1.1",
+  "folders": [
+    {
+      "_id": "42b3b7c1-d722-49bc-9388-c3627b6b3c88",
+      "name": "1 - Commerce et validation",
+      "containerId": "",
+      "created": "2026-12-25T18:56:35.487Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "9bcbb8ad-9da0-4877-b940-e8873799226d",
+      "name": "2 - Client et tickets",
+      "containerId": "",
+      "created": "2026-12-25T18:56:35.488Z",
+      "sortNum": 20000
+    },
+    {
+      "_id": "88751744-7ca0-45d2-a3a2-7d48f7a62862",
+      "name": "3 - Gestion de la file",
+      "containerId": "",
+      "created": "2026-12-25T18:56:35.489Z",
+      "sortNum": 30000
+    },
+    {
+      "_id": "0d88c4ee-9b71-41b7-90cf-347aa16d15ff",
+      "name": "4 - Droits et admin",
+      "containerId": "",
+      "created": "2026-12-25T18:56:35.490Z",
+      "sortNum": 40000
+    },
+    {
+      "_id": "0b9ef1a5-1be0-4dbc-b499-8219b11fb5ab",
+      "name": "5 - Bonus",
+      "containerId": "",
+      "created": "2026-12-25T18:56:35.491Z",
+      "sortNum": 50000
+    },
+    {
+      "_id": "932e7dc6-f584-4fa0-b5f0-b14579072880",
+      "name": "6 - Appareils et notifications (étape 4)",
+      "containerId": "",
+      "created": "2026-12-25T18:56:35.492Z",
+      "sortNum": 60000
+    },
+    {
+      "_id": "a65e812a-8281-418b-9dd9-84a01c585928",
+      "name": "7 - Commerçant et administrateur (étape 5)",
+      "containerId": "",
+      "created": "2026-12-25T18:56:35.493Z",
+      "sortNum": 70000
+    },
+    {
+      "_id": "43808601-464d-406e-97e6-2e748a52b20e",
+      "name": "8 - Connexion Google et Facebook (étape 6)",
+      "containerId": "",
+      "created": "2026-12-26T22:15:00.000Z",
+      "sortNum": 80000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "1c8f146e-9700-4e9f-9cc8-a0fed634f053",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "42b3b7c1-d722-49bc-9388-c3627b6b3c88",
+      "name": "01 Inscription commerçant",
+      "url": "{{baseUrl}}/auth/register/",
+      "method": "POST",
+      "sortNum": 10000,
+      "created": "2026-12-25T18:56:35.487Z",
+      "modified": "2026-12-25T18:56:35.487Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"{{emailCommercant}}\",\n  \"nom\": \"Salon Élégance\",\n  \"password\": \"{{motDePasse}}\",\n  \"role\": \"commercant\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ]
+    },
+    {
+      "_id": "8ee30826-4eb5-47a5-afec-a7a676e0e604",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "42b3b7c1-d722-49bc-9388-c3627b6b3c88",
+      "name": "02 Login commerçant",
+      "url": "{{baseUrl}}/auth/login/",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-25T18:56:35.489Z",
+      "modified": "2026-12-25T18:56:35.489Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"{{emailCommercant}}\",\n  \"password\": \"{{motDePasse}}\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.access",
+          "action": "setto",
+          "value": "{{tokenCommercant}}"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.refresh",
+          "action": "setto",
+          "value": "{{refreshCommercant}}"
+        }
+      ]
+    },
+    {
+      "_id": "51ac06b0-2a99-4d15-a381-bc94a9724a8b",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "42b3b7c1-d722-49bc-9388-c3627b6b3c88",
+      "name": "03 Déclarer le commerce",
+      "url": "{{baseUrl}}/commercant/commerce/",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-25T18:56:35.490Z",
+      "modified": "2026-12-25T18:56:35.490Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nom\": \"Salon Élégance\",\n  \"categorie\": \"Coiffeur\",\n  \"adresse\": \"Rue de la Liberté, Ariana\",\n  \"siret\": \"1234567A\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCommercant}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.statut",
+          "action": "equal",
+          "value": "en_attente"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id",
+          "action": "setto",
+          "value": "{{commerceId}}"
+        }
+      ]
+    },
+    {
+      "_id": "f2cd1277-e29d-437d-8159-01ecede84db8",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "42b3b7c1-d722-49bc-9388-c3627b6b3c88",
+      "name": "04 Créer une file (refus attendu 400)",
+      "url": "{{baseUrl}}/commercant/files/",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-12-25T18:56:35.491Z",
+      "modified": "2026-12-25T18:56:35.491Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nom\": \"Coiffure homme\",\n  \"temps_moyen\": 10,\n  \"capacite_max\": 50,\n  \"rayon_metres\": 500\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCommercant}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ]
+    },
+    {
+      "_id": "e2a4c767-f3f1-43d5-899a-5a7f199810c0",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "42b3b7c1-d722-49bc-9388-c3627b6b3c88",
+      "name": "05 Login admin",
+      "url": "{{baseUrl}}/auth/login/",
+      "method": "POST",
+      "sortNum": 50000,
+      "created": "2026-12-25T18:56:35.492Z",
+      "modified": "2026-12-25T18:56:35.492Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"{{emailAdmin}}\",\n  \"password\": \"{{motDePasseAdmin}}\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.access",
+          "action": "setto",
+          "value": "{{tokenAdmin}}"
+        }
+      ]
+    },
+    {
+      "_id": "4781df93-9218-451d-ba74-c678a892b2a3",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "42b3b7c1-d722-49bc-9388-c3627b6b3c88",
+      "name": "06 Valider le commerce",
+      "url": "{{baseUrl}}/admin/commerces/{{commerceId}}/",
+      "method": "PATCH",
+      "sortNum": 60000,
+      "created": "2026-12-25T18:56:35.493Z",
+      "modified": "2026-12-25T18:56:35.493Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"statut\": \"valide\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.statut",
+          "action": "equal",
+          "value": "valide"
+        }
+      ]
+    },
+    {
+      "_id": "b64dea66-2629-42b6-8006-233c29fda346",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "42b3b7c1-d722-49bc-9388-c3627b6b3c88",
+      "name": "07 Créer une file",
+      "url": "{{baseUrl}}/commercant/files/",
+      "method": "POST",
+      "sortNum": 70000,
+      "created": "2026-12-25T18:56:35.494Z",
+      "modified": "2026-12-25T18:56:35.494Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nom\": \"Coiffure homme\",\n  \"temps_moyen\": 10,\n  \"capacite_max\": 50,\n  \"rayon_metres\": 500\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCommercant}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id",
+          "action": "setto",
+          "value": "{{fileId}}"
+        }
+      ]
+    },
+    {
+      "_id": "ff13594e-bdfe-4418-b348-80ff5aa0a20b",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "9bcbb8ad-9da0-4877-b940-e8873799226d",
+      "name": "08a Inscription client",
+      "url": "{{baseUrl}}/auth/register/",
+      "method": "POST",
+      "sortNum": 80000,
+      "created": "2026-12-25T18:56:35.495Z",
+      "modified": "2026-12-25T18:56:35.495Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"{{emailClient}}\",\n  \"nom\": \"Client Test\",\n  \"password\": \"{{motDePasse}}\",\n  \"role\": \"client\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ]
+    },
+    {
+      "_id": "e85f794e-f43d-43e0-b221-5515dfbd2ac5",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "9bcbb8ad-9da0-4877-b940-e8873799226d",
+      "name": "08b Login client",
+      "url": "{{baseUrl}}/auth/login/",
+      "method": "POST",
+      "sortNum": 90000,
+      "created": "2026-12-25T18:56:35.496Z",
+      "modified": "2026-12-25T18:56:35.496Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"{{emailClient}}\",\n  \"password\": \"{{motDePasse}}\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.access",
+          "action": "setto",
+          "value": "{{tokenClient}}"
+        }
+      ],
+      "params": []
+    },
+    {
+      "_id": "37e5747d-8084-49f7-b0bf-9473aa0e7fae",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "9bcbb8ad-9da0-4877-b940-e8873799226d",
+      "name": "09 Liste des commerces",
+      "url": "{{baseUrl}}/commerces/",
+      "method": "GET",
+      "sortNum": 100000,
+      "created": "2026-12-25T18:56:35.497Z",
+      "modified": "2026-12-25T18:56:35.497Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "49a130f5-24c1-4bc9-b9ff-5312ab32f0c0",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "9bcbb8ad-9da0-4877-b940-e8873799226d",
+      "name": "10 Prendre un ticket",
+      "url": "{{baseUrl}}/files/{{fileId}}/tickets/",
+      "method": "POST",
+      "sortNum": 110000,
+      "created": "2026-12-25T18:56:35.498Z",
+      "modified": "2026-12-25T18:56:35.498Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.statut",
+          "action": "equal",
+          "value": "en_attente"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id",
+          "action": "setto",
+          "value": "{{ticketId}}"
+        }
+      ]
+    },
+    {
+      "_id": "54ef07ef-3ca0-43f2-824a-03e1c5a4a5cb",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "9bcbb8ad-9da0-4877-b940-e8873799226d",
+      "name": "11 Deuxième ticket (refus attendu 400)",
+      "url": "{{baseUrl}}/files/{{fileId}}/tickets/",
+      "method": "POST",
+      "sortNum": 120000,
+      "created": "2026-12-25T18:56:35.499Z",
+      "modified": "2026-12-25T18:56:35.499Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ]
+    },
+    {
+      "_id": "6025734f-371d-4151-9cec-f25fb56e8ec1",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "9bcbb8ad-9da0-4877-b940-e8873799226d",
+      "name": "12 Mes tickets",
+      "url": "{{baseUrl}}/tickets/mes/",
+      "method": "GET",
+      "sortNum": 130000,
+      "created": "2026-12-25T18:56:35.500Z",
+      "modified": "2026-12-25T18:56:35.500Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "8830c4ac-c023-4e38-bf44-b3753dd97b93",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "88751744-7ca0-45d2-a3a2-7d48f7a62862",
+      "name": "13 Tickets actifs de la file",
+      "url": "{{baseUrl}}/commercant/files/{{fileId}}/tickets/",
+      "method": "GET",
+      "sortNum": 140000,
+      "created": "2026-12-25T18:56:35.501Z",
+      "modified": "2026-12-25T18:56:35.501Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCommercant}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "75afea8b-ca97-498b-bf82-ddedbdbbe622",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "88751744-7ca0-45d2-a3a2-7d48f7a62862",
+      "name": "14 Passer au suivant",
+      "url": "{{baseUrl}}/commercant/files/{{fileId}}/suivant/",
+      "method": "POST",
+      "sortNum": 150000,
+      "created": "2026-12-25T18:56:35.502Z",
+      "modified": "2026-12-25T18:56:35.502Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCommercant}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.statut",
+          "action": "equal",
+          "value": "en_cours"
+        }
+      ]
+    },
+    {
+      "_id": "54e88a7f-03b7-43a9-96bd-174b7c44d05f",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "88751744-7ca0-45d2-a3a2-7d48f7a62862",
+      "name": "15 Désactiver la prise à distance",
+      "url": "{{baseUrl}}/commercant/files/{{fileId}}/",
+      "method": "PATCH",
+      "sortNum": 160000,
+      "created": "2026-12-25T18:56:35.503Z",
+      "modified": "2026-12-25T18:56:35.503Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"prise_distance_active\": false\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCommercant}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.prise_distance_active",
+          "action": "equal",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "_id": "22dadb25-3456-4ee4-8146-54e03659da85",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "88751744-7ca0-45d2-a3a2-7d48f7a62862",
+      "name": "16 Ticket sur file fermée (refus attendu 400)",
+      "url": "{{baseUrl}}/files/{{fileId}}/tickets/",
+      "method": "POST",
+      "sortNum": 170000,
+      "created": "2026-12-25T18:56:35.504Z",
+      "modified": "2026-12-25T18:56:35.504Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ]
+    },
+    {
+      "_id": "a4acb886-b85f-4b71-9c59-a18095eda713",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "88751744-7ca0-45d2-a3a2-7d48f7a62862",
+      "name": "17 Annuler son ticket",
+      "url": "{{baseUrl}}/tickets/{{ticketId}}/annuler/",
+      "method": "POST",
+      "sortNum": 180000,
+      "created": "2026-12-25T18:56:35.505Z",
+      "modified": "2026-12-25T18:56:35.505Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.statut",
+          "action": "equal",
+          "value": "annule"
+        }
+      ]
+    },
+    {
+      "_id": "00f9973e-453b-42ea-bca7-49cab614ff4d",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "0d88c4ee-9b71-41b7-90cf-347aa16d15ff",
+      "name": "18 Client sur route commerçant (refus attendu 403)",
+      "url": "{{baseUrl}}/commercant/files/",
+      "method": "GET",
+      "sortNum": 190000,
+      "created": "2026-12-25T18:56:35.506Z",
+      "modified": "2026-12-25T18:56:35.506Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ]
+    },
+    {
+      "_id": "b1cbf530-7663-4045-8351-187aa7243dca",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "0d88c4ee-9b71-41b7-90cf-347aa16d15ff",
+      "name": "19 Statistiques globales",
+      "url": "{{baseUrl}}/admin/stats/",
+      "method": "GET",
+      "sortNum": 200000,
+      "created": "2026-12-25T18:56:35.507Z",
+      "modified": "2026-12-25T18:56:35.507Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "a9a4ab8c-de5c-48be-97a5-c6a52d7fe12b",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "0b9ef1a5-1be0-4dbc-b499-8219b11fb5ab",
+      "name": "20 Mon profil",
+      "url": "{{baseUrl}}/auth/me/",
+      "method": "GET",
+      "sortNum": 210000,
+      "created": "2026-12-25T18:56:35.508Z",
+      "modified": "2026-12-25T18:56:35.508Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.role",
+          "action": "equal",
+          "value": "client"
+        }
+      ]
+    },
+    {
+      "_id": "dd662fe6-6a70-428a-abef-686a27f1e6a1",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "0b9ef1a5-1be0-4dbc-b499-8219b11fb5ab",
+      "name": "21 Mes notifications",
+      "url": "{{baseUrl}}/notifications/",
+      "method": "GET",
+      "sortNum": 220000,
+      "created": "2026-12-25T18:56:35.509Z",
+      "modified": "2026-12-25T18:56:35.509Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "8429ccfd-acff-44d1-9c5b-abffaf44cbd5",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "0b9ef1a5-1be0-4dbc-b499-8219b11fb5ab",
+      "name": "22 Liste des utilisateurs",
+      "url": "{{baseUrl}}/admin/utilisateurs/",
+      "method": "GET",
+      "sortNum": 230000,
+      "created": "2026-12-25T18:56:35.510Z",
+      "modified": "2026-12-25T18:56:35.510Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "c31141a2-d032-43df-82f0-417a46178af9",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "0b9ef1a5-1be0-4dbc-b499-8219b11fb5ab",
+      "name": "23 Réactiver la prise à distance",
+      "url": "{{baseUrl}}/commercant/files/{{fileId}}/",
+      "method": "PATCH",
+      "sortNum": 240000,
+      "created": "2026-12-25T18:56:35.511Z",
+      "modified": "2026-12-25T18:56:35.511Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"prise_distance_active\": true\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCommercant}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "791e769f-40c1-4916-bf4d-25cb541469ad",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "0b9ef1a5-1be0-4dbc-b499-8219b11fb5ab",
+      "name": "24 Rafraîchir le jeton commerçant",
+      "url": "{{baseUrl}}/auth/refresh/",
+      "method": "POST",
+      "sortNum": 250000,
+      "created": "2026-12-25T18:56:35.512Z",
+      "modified": "2026-12-25T18:56:35.512Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"refresh\": \"{{refreshCommercant}}\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.access",
+          "action": "setto",
+          "value": "{{tokenCommercant}}"
+        }
+      ]
+    },
+    {
+      "_id": "b6391b77-7db8-49e4-8d05-58022490bf54",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "932e7dc6-f584-4fa0-b5f0-b14579072880",
+      "name": "25 Enregistrer un appareil",
+      "url": "{{baseUrl}}/appareils/",
+      "method": "POST",
+      "sortNum": 260000,
+      "created": "2026-12-25T18:56:35.513Z",
+      "modified": "2026-12-25T18:56:35.513Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"token\": \"abc123\",\n  \"plateforme\": \"android\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "204"
+        }
+      ]
+    },
+    {
+      "_id": "d4e72a9f-b244-4be3-9f9f-eb27a437cea6",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "932e7dc6-f584-4fa0-b5f0-b14579072880",
+      "name": "26 Appareil sans jeton (refus attendu 400)",
+      "url": "{{baseUrl}}/appareils/",
+      "method": "POST",
+      "sortNum": 270000,
+      "created": "2026-12-25T18:56:35.514Z",
+      "modified": "2026-12-25T18:56:35.514Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.detail",
+          "action": "equal",
+          "value": "Le jeton est obligatoire."
+        }
+      ]
+    },
+    {
+      "_id": "5fa3557f-5a1b-4eed-85dd-80571af55396",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "932e7dc6-f584-4fa0-b5f0-b14579072880",
+      "name": "27 Marquer les notifications comme lues",
+      "url": "{{baseUrl}}/notifications/lues/",
+      "method": "POST",
+      "sortNum": 280000,
+      "created": "2026-12-25T18:56:35.515Z",
+      "modified": "2026-12-25T18:56:35.515Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "204"
+        }
+      ]
+    },
+    {
+      "_id": "2c80e00a-6268-4a5b-bce3-4142f0dd6d18",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "932e7dc6-f584-4fa0-b5f0-b14579072880",
+      "name": "28 Retirer l'appareil",
+      "url": "{{baseUrl}}/appareils/retirer/",
+      "method": "POST",
+      "sortNum": 290000,
+      "created": "2026-12-25T18:56:35.516Z",
+      "modified": "2026-12-25T18:56:35.516Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"token\": \"abc123\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "204"
+        }
+      ]
+    },
+    {
+      "_id": "f40b4b03-19f3-4413-9158-65937b9f4daa",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "a65e812a-8281-418b-9dd9-84a01c585928",
+      "name": "29 Inscription commerçant (Salon Atlas)",
+      "url": "{{baseUrl}}/auth/register/",
+      "method": "POST",
+      "sortNum": 300000,
+      "created": "2026-12-25T18:56:35.517Z",
+      "modified": "2026-12-25T18:56:35.517Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"commercant@test.com\",\n  \"nom\": \"Salon Atlas\",\n  \"password\": \"motdepasse123\",\n  \"role\": \"commercant\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ],
+      "params": []
+    },
+    {
+      "_id": "451f95eb-a557-4f9b-8c90-2f4668dc96b2",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "a65e812a-8281-418b-9dd9-84a01c585928",
+      "name": "30 Login commerçant (Salon Atlas)",
+      "url": "{{baseUrl}}/auth/login/",
+      "method": "POST",
+      "sortNum": 310000,
+      "created": "2026-12-25T18:56:35.518Z",
+      "modified": "2026-12-25T18:56:35.518Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"commercant@test.com\",\n  \"password\": \"motdepasse123\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.access",
+          "action": "setto",
+          "value": "{{tokenCommercant2}}"
+        }
+      ],
+      "params": []
+    },
+    {
+      "_id": "455bcd33-5640-4b79-a3a5-a108a2751600",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "a65e812a-8281-418b-9dd9-84a01c585928",
+      "name": "31 Aucun commerce (404 attendu)",
+      "url": "{{baseUrl}}/commercant/commerce/",
+      "method": "GET",
+      "sortNum": 320000,
+      "created": "2026-12-25T18:56:35.519Z",
+      "modified": "2026-12-25T18:56:35.519Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCommercant2}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.detail",
+          "action": "equal",
+          "value": "Aucun commerce enregistré."
+        }
+      ],
+      "params": []
+    },
+    {
+      "_id": "c6423e8c-301e-464b-9dcf-de33336149d3",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "a65e812a-8281-418b-9dd9-84a01c585928",
+      "name": "32 Déclarer le commerce",
+      "url": "{{baseUrl}}/commercant/commerce/",
+      "method": "POST",
+      "sortNum": 330000,
+      "created": "2026-12-25T18:56:35.520Z",
+      "modified": "2026-12-25T18:56:35.520Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nom\": \"Salon Atlas\",\n  \"categorie\": \"Coiffeur\",\n  \"adresse\": \"Avenue Habib Bourguiba, Tunis\",\n  \"siret\": \"7654321B\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCommercant2}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.statut",
+          "action": "equal",
+          "value": "en_attente"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id",
+          "action": "setto",
+          "value": "{{commerceId2}}"
+        }
+      ],
+      "params": []
+    },
+    {
+      "_id": "d2f2affe-34f5-40dd-a762-00de0c2f59c3",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "a65e812a-8281-418b-9dd9-84a01c585928",
+      "name": "33 Créer une file avant validation (refus attendu 400)",
+      "url": "{{baseUrl}}/commercant/files/",
+      "method": "POST",
+      "sortNum": 340000,
+      "created": "2026-12-25T18:56:35.521Z",
+      "modified": "2026-12-25T18:56:35.521Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nom\": \"Coupe homme\",\n  \"temps_moyen\": 15\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCommercant2}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ],
+      "params": []
+    },
+    {
+      "_id": "fbccd39e-5a47-4fcc-906d-fb4e37a03030",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "a65e812a-8281-418b-9dd9-84a01c585928",
+      "name": "34 Commerces en attente (admin)",
+      "url": "{{baseUrl}}/admin/commerces/?statut=en_attente",
+      "method": "GET",
+      "sortNum": 350000,
+      "created": "2026-12-25T18:56:35.522Z",
+      "modified": "2026-12-25T18:56:35.522Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [
+        {
+          "name": "statut",
+          "value": "en_attente",
+          "isPath": false
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "01980b8a-3958-40ba-899a-9737a93f539e",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "a65e812a-8281-418b-9dd9-84a01c585928",
+      "name": "35 Valider le commerce (admin)",
+      "url": "{{baseUrl}}/admin/commerces/{{commerceId2}}/",
+      "method": "PATCH",
+      "sortNum": 360000,
+      "created": "2026-12-25T18:56:35.523Z",
+      "modified": "2026-12-25T18:56:35.523Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"statut\": \"valide\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.statut",
+          "action": "equal",
+          "value": "valide"
+        }
+      ],
+      "params": []
+    },
+    {
+      "_id": "f4b6f26d-c0b7-47a1-9056-8dcc8313dd28",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "a65e812a-8281-418b-9dd9-84a01c585928",
+      "name": "36 Créer une file après validation",
+      "url": "{{baseUrl}}/commercant/files/",
+      "method": "POST",
+      "sortNum": 370000,
+      "created": "2026-12-25T18:56:35.524Z",
+      "modified": "2026-12-25T18:56:35.524Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nom\": \"Coupe homme\",\n  \"temps_moyen\": 15\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenCommercant2}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.id",
+          "action": "setto",
+          "value": "{{fileId2}}"
+        }
+      ],
+      "params": []
+    },
+    {
+      "_id": "b567132a-65b1-4976-bbb2-3207fc1963ef",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "a65e812a-8281-418b-9dd9-84a01c585928",
+      "name": "37 Statistiques (admin)",
+      "url": "{{baseUrl}}/admin/stats/",
+      "method": "GET",
+      "sortNum": 380000,
+      "created": "2026-12-25T18:56:35.525Z",
+      "modified": "2026-12-25T18:56:35.525Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "params": []
+    },
+    {
+      "_id": "c2a2250a-9946-40a5-9109-33c91b010a30",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "a65e812a-8281-418b-9dd9-84a01c585928",
+      "name": "38 Client sur route commerçant (refus attendu 403)",
+      "url": "{{baseUrl}}/commercant/files/",
+      "method": "GET",
+      "sortNum": 390000,
+      "created": "2026-12-25T18:56:35.526Z",
+      "modified": "2026-12-25T18:56:35.526Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenClient}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ],
+      "params": []
+    },
+    {
+      "_id": "db62c025-5935-4c76-9061-88d8a5312cea",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "43808601-464d-406e-97e6-2e748a52b20e",
+      "name": "39 Social sans jeton (refus attendu 400)",
+      "url": "{{baseUrl}}/auth/social/",
+      "method": "POST",
+      "sortNum": 400000,
+      "created": "2026-12-26T22:15:00.000Z",
+      "modified": "2026-12-26T22:15:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{}",
+        "form": []
+      },
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.detail",
+          "action": "equal",
+          "value": "Jeton manquant."
+        }
+      ]
+    },
+    {
+      "_id": "e0b2088f-d44f-4caf-868d-cc73aa8c2942",
+      "colId": "f464287e-24f9-42ce-8b61-64955e7c371c",
+      "containerId": "43808601-464d-406e-97e6-2e748a52b20e",
+      "name": "40 Social avec faux jeton (refus attendu 401)",
+      "url": "{{baseUrl}}/auth/social/",
+      "method": "POST",
+      "sortNum": 410000,
+      "created": "2026-12-26T22:15:00.000Z",
+      "modified": "2026-12-26T22:15:00.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"id_token\": \"abc\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "none"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.detail",
+          "action": "equal",
+          "value": "Jeton Firebase invalide."
+        }
+      ]
+    }
+  ]
+}

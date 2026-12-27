@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart Queue</string>
+    <string name="facebook_app_id">2279611712632391</string>
+    <string name="fb_login_protocol_scheme">fb2279611712632391</string>
+    <string name="facebook_client_token">d3f9a453a3ec787f5b59beb7c9b62dc5</string>
+</resources>

@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../core/api_client.dart';
 import '../core/theme.dart';
 import '../providers/auth_provider.dart';
-
+import '../widgets/boutons_sociaux.dart';
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
@@ -116,6 +116,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         )
                       : const Text('Créer mon compte'),
                 ),
+                  const SizedBox(height: 24),
+                  const BoutonsSociaux(),
               ],
             ),
           ),

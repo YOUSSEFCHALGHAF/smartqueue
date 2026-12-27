@@ -4,7 +4,7 @@ import '../core/api_client.dart';
 import '../core/token_storage.dart';
 import '../models/user.dart';
 import '../services/auth_service.dart';
-
+import '../services/social_auth_service.dart';
 class AuthProvider extends ChangeNotifier {
   AuthProvider() {
     ApiClient.onSessionExpired = deconnecter;
@@ -38,6 +38,22 @@ class AuthProvider extends ChangeNotifier {
   }) async {
     await AuthService.register(nom: nom, email: email, motDePasse: motDePasse);
     await connecter(email, motDePasse);
+  }
+    /// Renvoie false si l'utilisateur a annulé la connexion.
+  Future<bool> connecterGoogle() async {
+    final user = await SocialAuthService.google();
+    if (user == null) return false;
+    utilisateur = user;
+    notifyListeners();
+    return true;
+  }
+
+  Future<bool> connecterFacebook() async {
+    final user = await SocialAuthService.facebook();
+    if (user == null) return false;
+    utilisateur = user;
+    notifyListeners();
+    return true;
   }
 
   Future<void> deconnecter() async {
